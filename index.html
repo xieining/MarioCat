@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>貓咪瑪利歐：終極受折磨關卡 | Cat Mario Ultimate Troll</title>
+    <meta name="description" content="最搞笑、最硬核、最不公平的貓咪瑪利歐（Syobon Action）網頁版！充滿各種出乎意料的搞笑隱形陷阱、突襲刺、崩塌地面，挑戰你的極限與脾氣！">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Arcade Main Wrapper -->
+    <div class="arcade-wrapper">
+        
+        <!-- Background Neon Grid Effects -->
+        <div class="space-bg"></div>
+        <div class="neon-grid"></div>
+
+        <!-- Header Title Banner -->
+        <header class="arcade-header">
+            <h1 class="pixel-title neon-text-pink">CAT MARIO</h1>
+            <h2 class="sub-title neon-text-blue">瑪利歐貓咪：終極不公平大冒險</h2>
+        </header>
+
+        <!-- Main Workspace: Console and Sidebar -->
+        <main class="arcade-console">
+            
+            <!-- Left Side: Dashboard Stats -->
+            <section class="console-sidebar sidebar-left">
+                <div class="glass-panel stats-panel">
+                    <h3 class="panel-heading"><span class="icon">🎮</span> 機台狀態</h3>
+                    
+                    <div class="status-row">
+                        <span class="status-label">當前生命 LIVES</span>
+                        <span id="player-lives" class="status-val text-red num-glow">-99</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">累計陣亡 DEATHS</span>
+                        <span id="player-deaths" class="status-val text-yellow num-glow">0</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">當前存檔點 CHECKPOINT</span>
+                        <span id="active-checkpoint" class="status-val text-blue">無 (起點)</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">收集金幣 COINS</span>
+                        <span id="player-coins" class="status-val text-gold">0</span>
+                    </div>
+                    <div class="status-row">
+                        <span class="status-label">跳躍能力 JUMP CAPACITY</span>
+                        <span id="player-jumps" class="status-val text-cyan num-glow">🌰 🌰 (2段跳)</span>
+                    </div>
+                    
+                    <hr class="panel-divider">
+                    
+                    <div class="control-row">
+                        <button id="btn-restart-level" class="btn-retro btn-danger-retro">⚠️ 重置關卡 (R)</button>
+                    </div>
+                </div>
+
+                <!-- Control Guide Panel -->
+                <div class="glass-panel controls-panel">
+                    <h3 class="panel-heading"><span class="icon">⌨️</span> 操作指南</h3>
+                    <ul class="controls-list">
+                        <li><span class="key">A</span> / <span class="key">D</span> 或 <span class="key">←</span> / <span class="key">→</span> : 左右移動</li>
+                        <li><span class="key">W</span> / <span class="key">Space</span> / <span class="key">↑</span> : 貓咪跳躍</li>
+                        <li><span class="key">S</span> / <span class="key">↓</span> : 蹲下/快速下墜</li>
+                        <li><span class="key">R</span> : 快速自我了斷(重跑)</li>
+                    </ul>
+                    <div class="controls-tips">
+                        <p>💡 <b>提示：</b>按住跳躍鍵可以跳得更高！小心隨處可見的無情陷阱。</p>
+                    </div>
+                </div>
+
+                <!-- Custom Sound Console -->
+                <div class="glass-panel sound-panel">
+                    <h3 class="panel-heading"><span class="icon">🔊</span> 聲效調音台</h3>
+                    <div class="audio-control">
+                        <button id="btn-sound-toggle" class="btn-icon">🔊</button>
+                        <span class="audio-label">主音量調幅</span>
+                    </div>
+                    <div class="slider-container">
+                        <span class="slider-text">0%</span>
+                        <input type="range" id="volume-slider" min="0" max="100" value="50" class="retro-slider">
+                        <span class="slider-text">100%</span>
+                    </div>
+                    <button id="btn-bgm-toggle" class="btn-retro btn-secondary-retro">🎵 開啟/暫停 BGM</button>
+                </div>
+            </section>
+
+            <!-- Center: Game Screen (Arcade Monitor) -->
+            <section class="console-screen-wrapper">
+                <div class="arcade-bezel">
+                    <div class="bezel-top">
+                        <span class="bezel-light blink-slow">READY</span>
+                        <span class="bezel-brand">NEO-GEO CAT800</span>
+                        <span class="bezel-light blink-fast">HIGH SCORE</span>
+                    </div>
+                    
+                    <!-- CRT Monitor Case -->
+                    <div class="crt-screen scanlines-active" id="crt-monitor">
+                        
+                        <!-- High Performance Canvas -->
+                        <canvas id="game-canvas" width="800" height="450"></canvas>
+                        
+                        <!-- CRT Glass Scanlines overlay -->
+                        <div class="crt-overlay"></div>
+                        <div class="crt-glow"></div>
+
+                        <!-- Game Screen Overlays -->
+                        <!-- 1. Start / Insert Coin Overlay -->
+                        <div id="overlay-start" class="screen-overlay">
+                            <div class="overlay-content animated-pop">
+                                <img src="player.png" class="pixel-art-cat" style="width: 80px; height: 80px; object-fit: contain; animation: bounce 1s infinite alternate;" alt="Protagonist">
+                                <h2 class="pixel-title text-magenta blink-slow">INSERT COIN</h2>
+                                <h3 class="overlay-main-title">貓咪瑪利歐之修羅場</h3>
+                                <p class="overlay-desc">這不是一隻普通的貓，這是一條需要踩過無數屍體才能鋪成的通關之路。準備好受折磨了嗎？</p>
+                                <button id="btn-start-game" class="btn-play-neon">投幣並開始 (ENTER)</button>
+                            </div>
+                        </div>
+
+                        <!-- 2. Death Splash Overlay (Comical) -->
+                        <div id="overlay-death" class="screen-overlay hidden">
+                            <div class="overlay-content">
+                                <h2 class="pixel-title text-red shake-effect">GAME OVER</h2>
+                                <p id="death-joke" class="death-quote">「牛頓在天上看到了你的死法，並表示這不歸他管。」</p>
+                                <span class="press-space blink-fast">按 [ 空格鍵 ] 或 [ ENTER ] 快速重生</span>
+                                <button id="btn-respawn" class="btn-retro btn-danger-retro" style="margin-top: 15px;">立即重生</button>
+                            </div>
+                        </div>
+
+                        <!-- 3. Stage Cleared Overlay (Victory) -->
+                        <div id="overlay-victory" class="screen-overlay hidden">
+                            <div class="overlay-content">
+                                <div class="victory-crown">👑</div>
+                                <h2 class="pixel-title text-green pulse-effect">STAGE CLEAR!</h2>
+                                <h3 class="victory-sub">你竟然戰勝了這款垃圾遊戲！</h3>
+                                <div class="victory-stats">
+                                    <p>最終陣亡次數：<span id="final-deaths" class="text-yellow">0</span> 次</p>
+                                    <p>收集金幣數量：<span id="final-coins" class="text-gold">0</span> 個</p>
+                                    <p>解鎖陷阱圖鑑：<span id="final-traps" class="text-magenta">0/8</span></p>
+                                </div>
+                                <button id="btn-replay" class="btn-play-neon" style="box-shadow: 0 0 15px #39ff14; border-color: #39ff14; background: rgba(57, 255, 20, 0.2);">再被折磨一次</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Bezel Bottom Controllers -->
+                    <div class="bezel-bottom">
+                        <div class="coin-slots">
+                            <div class="coin-slot"><span class="slot-light"></span>1 COIN = 1 PLAY</div>
+                            <div class="coin-slot"><span class="slot-light active"></span>INSERT COIN</div>
+                        </div>
+                        <div class="screen-controls">
+                            <label class="toggle-control">
+                                <input type="checkbox" id="toggle-crt" checked>
+                                <span class="toggle-label">📺 CRT 復古濾鏡</span>
+                            </label>
+                            <label class="toggle-control">
+                                <input type="checkbox" id="toggle-vector">
+                                <span class="toggle-label">✨ 平滑矢量模式</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Interactive Trap-pedia (Unlocks as you die) -->
+            <section class="console-sidebar sidebar-right">
+                <div class="glass-panel trappedia-panel">
+                    <h3 class="panel-heading"><span class="icon">📖</span> 貓咪陷阱百科 (Trap-pedia)</h3>
+                    <p class="trappedia-intro">身為一隻合格的貓咪，你需要收集自己的<b>死法圖鑑</b>。被坑死後會解鎖相應條目！</p>
+                    
+                    <div class="trappedia-list" id="trappedia-container">
+                        <!-- Traps will be dynamically injected and updated by JS -->
+                        <div class="trap-card locked" id="trap-card-hidden-block">
+                            <div class="trap-icon">❓</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">隱形方塊</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-falling-ground">
+                            <div class="trap-icon">🕳️</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">地表塌陷</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-ceiling-spikes">
+                            <div class="trap-icon">▼</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">重力天花板刺</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-leaping-blob">
+                            <div class="trap-icon">⚪</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">起飛小白饅頭</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-poison-mush">
+                            <div class="trap-icon">🍄</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">毒化假蘑菇</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-moving-spike">
+                            <div class="trap-icon">▶</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">橫衝直撞刺</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-decoy-flag">
+                            <div class="trap-icon">🚩</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">終點惡作劇</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                        <div class="trap-card locked" id="trap-card-sky-fall">
+                            <div class="trap-icon">☁️</div>
+                            <div class="trap-info">
+                                <h4 class="trap-name">天降雲朵雷射</h4>
+                                <p class="trap-desc">？？？？？？？？？？</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="trappedia-progress">
+                        <span>解鎖進度：</span>
+                        <strong id="trappedia-count" class="text-magenta">0 / 8</strong>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Arcade Bottom Control Deck styling -->
+        <footer class="arcade-deck">
+            <div class="deck-joystick">
+                <div class="joystick-base">
+                    <div class="joystick-shaft"></div>
+                    <div class="joystick-ball"></div>
+                </div>
+                <div class="joystick-label">DIRECTION</div>
+            </div>
+            <div class="deck-buttons">
+                <div class="deck-button-group">
+                    <div class="arcade-btn btn-red"><span class="btn-label">JUMP (Space)</span></div>
+                    <div class="arcade-btn btn-yellow"><span class="btn-label">ENTER</span></div>
+                    <div class="arcade-btn btn-blue"><span class="btn-label">RESET (R)</span></div>
+                </div>
+                <div class="joystick-label">ACTION PAD</div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Script Links -->
+    <script src="audio.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
