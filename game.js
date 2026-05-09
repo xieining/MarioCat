@@ -1546,6 +1546,76 @@ function setupControls() {
     window.addEventListener('keyup', e => {
         state.keys[e.code] = false;
     });
+
+    // High-precision Multi-Touch / Mouse binder helper
+    function bindTouchButton(elementId, keyCode) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        
+        const handleStart = (e) => {
+            if (e.cancelable) e.preventDefault();
+            
+            const isNewPress = !state.keys[keyCode];
+            state.keys[keyCode] = true;
+            el.classList.add('active');
+            
+            // Handle Jump trigger immediately on press
+            if (isNewPress && ['Space', 'KeyW', 'ArrowUp'].includes(keyCode)) {
+                triggerJumpPress();
+            }
+            
+            // Handle start and revive actions
+            if (isNewPress && (keyCode === 'Space' || keyCode === 'Enter')) {
+                if (!state.isStarted) {
+                    startGame();
+                } else if (player.isDead && player.deathTimer > 40) {
+                    respawnPlayer();
+                }
+            }
+            
+            // Handle self-destruct key
+            if (isNewPress && keyCode === 'KeyR' && state.isStarted && !player.isDead) {
+                killPlayer('快速自我了斷！', 'hidden-block');
+            }
+        };
+        
+        const handleEnd = (e) => {
+            if (e.cancelable) e.preventDefault();
+            state.keys[keyCode] = false;
+            el.classList.remove('active');
+        };
+        
+        // Multi-touch events
+        el.addEventListener('touchstart', handleStart, { passive: false });
+        el.addEventListener('touchend', handleEnd, { passive: false });
+        el.addEventListener('touchcancel', handleEnd, { passive: false });
+        
+        // Mouse fallback for testing on desktop
+        el.addEventListener('mousedown', handleStart);
+        el.addEventListener('mouseup', handleEnd);
+        el.addEventListener('mouseleave', handleEnd);
+    }
+
+    // Bind directional keys
+    bindTouchButton('btn-touch-w', 'KeyW');
+    bindTouchButton('btn-touch-a', 'KeyA');
+    bindTouchButton('btn-touch-s', 'KeyS');
+    bindTouchButton('btn-touch-d', 'KeyD');
+
+    // Bind action keys
+    bindTouchButton('btn-touch-jump', 'Space');
+    bindTouchButton('btn-touch-enter', 'Enter');
+    bindTouchButton('btn-touch-reset', 'KeyR');
+
+    // Bind floating screen rotate button
+    const rotateBtn = document.getElementById('btn-toggle-rotation');
+    if (rotateBtn) {
+        rotateBtn.addEventListener('click', () => {
+            document.body.classList.toggle('forced-landscape');
+            // Trigger layout recalculation immediately
+            setTimeout(resizeCanvas, 100);
+        });
+    }
 }
 
 function checkCollision(r1, r2) {

@@ -16,6 +16,11 @@
     <!-- Arcade Main Wrapper -->
     <div class="arcade-wrapper">
         
+        <!-- Floating screen rotate button for mobile devices -->
+        <button id="btn-toggle-rotation" class="btn-rotate-vibe">
+            🔄 旋轉畫面 (Rotate)
+        </button>
+        
         <!-- Background Neon Grid Effects -->
         <div class="space-bg"></div>
         <div class="neon-grid"></div>
@@ -244,22 +249,27 @@
 
         </main>
 
-        <!-- Arcade Bottom Control Deck styling -->
+        <!-- Arcade Bottom Control Deck (Mechanical WASD & Action Pad) -->
         <footer class="arcade-deck">
-            <div class="deck-joystick">
-                <div class="joystick-base">
-                    <div class="joystick-shaft"></div>
-                    <div class="joystick-ball"></div>
+            <!-- Left Side: WASD Mechanical Keycaps -->
+            <div class="action-pad-container">
+                <div class="wasd-group">
+                    <div id="btn-touch-w" class="wasd-key wasd-key-w">W<span class="key-desc">跳躍</span></div>
+                    <div id="btn-touch-a" class="wasd-key wasd-key-a">A<span class="key-desc">向左</span></div>
+                    <div id="btn-touch-s" class="wasd-key wasd-key-s">S<span class="key-desc">下蹲</span></div>
+                    <div id="btn-touch-d" class="wasd-key wasd-key-d">D<span class="key-desc">向右</span></div>
                 </div>
-                <div class="joystick-label">DIRECTION</div>
+                <div class="deck-label">DIRECTION CLUSTER</div>
             </div>
-            <div class="deck-buttons">
-                <div class="deck-button-group">
-                    <div class="arcade-btn btn-red"><span class="btn-label">JUMP (Space)</span></div>
-                    <div class="arcade-btn btn-yellow"><span class="btn-label">ENTER</span></div>
-                    <div class="arcade-btn btn-blue"><span class="btn-label">RESET (R)</span></div>
+
+            <!-- Right Side: Action Pad -->
+            <div class="action-pad-container">
+                <div class="action-pad-group">
+                    <div id="btn-touch-jump" class="action-btn action-btn-red">JUMP<span class="btn-sub-label">Space</span></div>
+                    <div id="btn-touch-enter" class="action-btn action-btn-yellow">COIN<span class="btn-sub-label">Enter</span></div>
+                    <div id="btn-touch-reset" class="action-btn action-btn-blue">RESET<span class="btn-sub-label">R</span></div>
                 </div>
-                <div class="joystick-label">ACTION PAD</div>
+                <div class="deck-label">ACTION DECK</div>
             </div>
         </footer>
     </div>

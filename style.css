@@ -749,7 +749,7 @@ body {
 }
 
 /* --------------------------------------------------
-   ARCADE BOTTOM DECK DECORATION
+   ARCADE BOTTOM DECK - INTERACTIVE GAMEPAD
    -------------------------------------------------- */
 .arcade-deck {
     background: linear-gradient(180deg, #181922 0%, #0a0b0f 100%);
@@ -763,102 +763,292 @@ body {
     box-shadow: 
         0 10px 20px rgba(0,0,0,0.5),
         inset 0 1px 3px rgba(255,255,255,0.2);
+    gap: 20px;
 }
 
-.deck-joystick {
+/* Mechanical WASD Keypad Group */
+.wasd-group {
+    display: grid;
+    grid-template-areas: 
+        ". w ."
+        "a s d";
+    gap: 8px;
+    width: 150px;
+    height: 100px;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.wasd-key {
+    background: linear-gradient(180deg, #3a3d52 0%, #1c1d29 100%);
+    border: 2px solid #5a5e7b;
+    border-bottom: 4px solid #0d0e16;
+    border-radius: 8px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-retro);
+    font-size: 0.8rem;
+    color: #fff;
+    cursor: pointer;
+    user-select: none;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+    transition: all 0.05s;
+    touch-action: manipulation;
+}
+
+.wasd-key:hover {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 8px rgba(0, 240, 255, 0.3);
+}
+
+.wasd-key:active, .wasd-key.active {
+    transform: translateY(3px);
+    border-bottom-width: 1px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    background: var(--neon-blue);
+    border-color: var(--neon-cyan);
+    color: #000;
+    text-shadow: 0 0 5px #fff;
+}
+
+.wasd-key-w { grid-area: w; }
+.wasd-key-a { grid-area: a; }
+.wasd-key-s { grid-area: s; }
+.wasd-key-d { grid-area: d; }
+
+.key-desc {
+    font-size: 0.38rem;
+    color: #6a6f8c;
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+.wasd-key:active .key-desc, .wasd-key.active .key-desc {
+    color: #000;
+}
+
+/* Action Pad Group */
+.action-pad-container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 5px;
 }
 
-.joystick-base {
-    position: relative;
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: #111218;
-    border: 3px solid #323547;
-    box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
-}
-
-.joystick-shaft {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 8px;
-    height: 35px;
-    background: #a0a5c0;
-    transform: translate(-50%, -80%) rotate(-10deg);
-    transform-origin: bottom center;
-    border-radius: 4px;
-}
-
-.joystick-ball {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, var(--neon-pink) 0%, #80003c 80%);
-    transform: translate(-70%, -150%);
-    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
-}
-
-.deck-buttons {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.deck-button-group {
+.action-pad-group {
     display: flex;
     gap: 15px;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 8px 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-.arcade-btn {
+.action-btn {
     position: relative;
-    width: 32px;
-    height: 32px;
+    width: 46px;
+    height: 46px;
     border-radius: 50%;
-    border: 2px solid rgba(0,0,0,0.3);
-    box-shadow: 0 3px 0 rgba(0,0,0,0.6), inset 0 1px 2px rgba(255,255,255,0.3);
+    border: 2px solid rgba(0,0,0,0.4);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.6), inset 0 2px 3px rgba(255,255,255,0.3);
     cursor: pointer;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--font-retro);
+    font-size: 0.48rem;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 1px 2px #000;
+    transition: all 0.05s;
+    touch-action: manipulation;
 }
 
-.arcade-btn::after {
+.action-btn::after {
     content: '';
     position: absolute;
-    top: 2px;
-    left: 4px;
-    width: 6px;
-    height: 3px;
+    top: 3px;
+    left: 6px;
+    width: 10px;
+    height: 5px;
     background: rgba(255,255,255,0.4);
     border-radius: 50%;
 }
 
-.btn-red { background: var(--neon-pink); }
-.btn-yellow { background: var(--neon-yellow); }
-.btn-blue { background: var(--neon-blue); }
-
-.btn-label {
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 0.52rem;
-    font-weight: 700;
-    color: #6a6f8c;
-    white-space: nowrap;
+.action-btn:active, .action-btn.active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 rgba(0,0,0,0.6);
 }
 
-.joystick-label {
+.action-btn-red { 
+    background: radial-gradient(circle at 35% 35%, var(--neon-pink) 0%, #80003c 80%); 
+    box-shadow: 0 4px 0 #5c002b, inset 0 2px 3px rgba(255,255,255,0.3), 0 0 10px rgba(255, 0, 127, 0.3);
+}
+.action-btn-red:active, .action-btn-red.active {
+    box-shadow: 0 1px 0 #5c002b, 0 0 18px rgba(255, 0, 127, 0.7);
+}
+
+.action-btn-yellow { 
+    background: radial-gradient(circle at 35% 35%, var(--neon-yellow) 0%, #807800 80%); 
+    box-shadow: 0 4px 0 #5c5700, inset 0 2px 3px rgba(255,255,255,0.3), 0 0 10px rgba(255, 240, 0, 0.3);
+    color: #000;
+    text-shadow: none;
+}
+.action-btn-yellow:active, .action-btn-yellow.active {
+    box-shadow: 0 1px 0 #5c5700, 0 0 18px rgba(255, 240, 0, 0.7);
+}
+
+.action-btn-blue { 
+    background: radial-gradient(circle at 35% 35%, var(--neon-blue) 0%, #007780 80%); 
+    box-shadow: 0 4px 0 #00545c, inset 0 2px 3px rgba(255,255,255,0.3), 0 0 10px rgba(0, 240, 255, 0.3);
+}
+.action-btn-blue:active, .action-btn-blue.active {
+    box-shadow: 0 1px 0 #00545c, 0 0 18px rgba(0, 240, 255, 0.7);
+}
+
+.btn-sub-label {
+    font-size: 0.35rem;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+.deck-label {
     font-family: var(--font-retro);
     font-size: 0.5rem;
     color: #4a4e69;
     letter-spacing: 1px;
+    margin-top: 5px;
+    text-shadow: 0 1px 1px #000;
+}
+
+/* --------------------------------------------------
+   FLOATING SCREEN ROTATION TOGGLE
+   -------------------------------------------------- */
+.btn-rotate-vibe {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: rgba(20, 22, 37, 0.85);
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 8px 14px;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+    backdrop-filter: blur(8px);
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: none; /* Only show on mobile views */
+}
+
+.btn-rotate-vibe:hover {
+    background: var(--neon-blue);
+    color: var(--bg-dark);
+    box-shadow: 0 0 25px var(--neon-blue);
+    transform: scale(1.05);
+}
+
+.btn-rotate-vibe:active {
+    transform: scale(0.95);
+}
+
+/* --------------------------------------------------
+   MOBILE FORCED LANDSCAPE ROTATION SYSTEM
+   -------------------------------------------------- */
+body.forced-landscape {
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+}
+
+body.forced-landscape .arcade-wrapper {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    width: 95vh !important;
+    height: 95vw !important;
+    transform: translate(-50%, -50%) rotate(90deg) !important;
+    transform-origin: center !important;
+    padding: 8px !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    box-sizing: border-box !important;
+}
+
+body.forced-landscape .arcade-console {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+}
+
+body.forced-landscape .sidebar-left,
+body.forced-landscape .sidebar-right {
+    display: none !important;
+}
+
+body.forced-landscape .arcade-bezel {
+    width: 100% !important;
+    max-width: 540px !important;
+    padding: 8px !important;
+    margin: 0 auto !important;
+    border-radius: 12px !important;
+}
+
+body.forced-landscape .crt-screen {
+    width: 100% !important;
+    height: 200px !important; /* Scale game height to fit beautifully inside screen dimensions */
+}
+
+body.forced-landscape .arcade-deck {
+    padding: 8px 15px !important;
+    width: 100% !important;
+    max-width: 540px !important;
+    margin: 0 auto !important;
+    border-radius: 8px !important;
+    gap: 15px !important;
+}
+
+body.forced-landscape .arcade-header {
+    display: none !important; /* Hide header to maximize vertical workspace */
+}
+
+body.forced-landscape .wasd-key {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 0.65rem !important;
+}
+
+body.forced-landscape .wasd-group {
+    width: 120px !important;
+    height: 80px !important;
+    padding: 4px !important;
+}
+
+body.forced-landscape .action-btn {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 0.4rem !important;
+}
+
+body.forced-landscape .action-pad-group {
+    padding: 4px 10px !important;
+    gap: 8px !important;
 }
 
 /* --------------------------------------------------
@@ -920,5 +1110,67 @@ body {
 @media (max-width: 1250px) {
     .arcade-wrapper {
         transform: scale(0.8);
+    }
+}
+
+/* Collapse layout to single column on devices with width <= 900px */
+@media (max-width: 900px) {
+    .arcade-wrapper {
+        transform: none !important;
+        margin: 0 auto !important;
+        padding: 10px !important;
+        max-width: 100% !important;
+    }
+    
+    .arcade-console {
+        grid-template-columns: 1fr !important;
+        gap: 15px !important;
+    }
+    
+    .sidebar-left, .sidebar-right {
+        display: none !important; /* Hide sidebars to focus purely on the game on phone portrait */
+    }
+    
+    .arcade-bezel {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 10px !important;
+        border-radius: 12px !important;
+    }
+    
+    .crt-screen {
+        width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 16 / 9 !important; /* Maintain widescreen ratio beautifully */
+    }
+    
+    .arcade-deck {
+        width: 100% !important;
+        padding: 12px 15px !important;
+        gap: 15px !important;
+        border-radius: 8px !important;
+    }
+    
+    .wasd-key {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 0.75rem !important;
+    }
+    
+    .wasd-group {
+        width: 130px !important;
+        height: 90px !important;
+        padding: 6px !important;
+    }
+    
+    .action-btn {
+        width: 42px !important;
+        height: 42px !important;
+        font-size: 0.42rem !important;
+    }
+    
+    .action-pad-group {
+        padding: 6px 12px !important;
+        gap: 10px !important;
     }
 }
